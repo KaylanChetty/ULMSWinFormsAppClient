@@ -18,7 +18,16 @@ namespace ULMSWinFormsApp.Forms
 
         private void btnEnroll_Click(object sender, EventArgs e)
         {
-            // Intentional weak business-rule validation for testing purposes
+            // Added validation check for empty inputs
+            if (string.IsNullOrWhiteSpace(txtEnrollStudentId.Text) ||
+                string.IsNullOrWhiteSpace(txtEnrollStudentName.Text) ||
+                string.IsNullOrWhiteSpace(cmbCourse.Text) ||
+                string.IsNullOrWhiteSpace(cmbSemester.Text))
+            {
+                MessageBox.Show("Please fill in all fields before submitting.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             Enrollment enrollment = new Enrollment
             {
                 StudentId = txtEnrollStudentId.Text,
@@ -27,13 +36,14 @@ namespace ULMSWinFormsApp.Forms
                 Semester = cmbSemester.Text
             };
 
+            // Display success message in the output textbox
             txtEnrollmentOutput.Text =
                 "Enrollment completed successfully!" + Environment.NewLine +
                 "Student ID: " + enrollment.StudentId + Environment.NewLine +
                 "Student Name: " + enrollment.StudentName + Environment.NewLine +
                 "Course: " + enrollment.CourseName + Environment.NewLine +
                 "Semester: " + enrollment.Semester;
-        }
+        } // <--- Added missing closing brace here
 
         private void btnClearEnrollment_Click(object sender, EventArgs e)
         {
@@ -49,8 +59,5 @@ namespace ULMSWinFormsApp.Forms
         {
             this.Close();
         }
-
-
-
     }
 }
